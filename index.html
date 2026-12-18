@@ -421,6 +421,140 @@ body.contrast #boostLbl,body.contrast #lapTime{color:#ffe66d}
 }
 
 @media (orientation:landscape) and (max-height:520px){#startRow{width:100%}}
+
+/* ---------- MENU RINGKAS: Ganti Pemain / Ganti Mobil di atas ---------- */
+#topBar{grid-area:top;display:flex;gap:8px;width:100%}
+.topBtn{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid #ffd16699;background:rgba(5,8,25,.78);color:#fff;font:inherit;font-size:14px;font-weight:900;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 8px 20px #0007;white-space:nowrap;overflow:hidden}
+.topBtn b{color:#ffe66d;overflow:hidden;text-overflow:ellipsis}
+.topBtn:active{transform:scale(.97)}
+#selSummary{grid-area:summary;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.sumCard{--dot:#ffd166;position:relative;text-align:left;border:1px solid #ffffff33;border-radius:18px;padding:9px 12px 8px 30px;background:linear-gradient(160deg,rgba(16,24,58,.86),rgba(8,12,34,.8));color:#fff;font:inherit;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 12px 30px #0009;min-width:0}
+.sumCard:before{content:'';position:absolute;left:11px;top:13px;width:13px;height:13px;border-radius:50%;background:var(--dot);border:2px solid #fff;box-shadow:0 2px 8px #000}
+.sumCard .sumLbl{display:block;font-size:10px;font-weight:1000;letter-spacing:1.6px;color:#8be9ff}
+.sumCard b{display:block;font-size:21px;font-style:italic;color:#ffe66d;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sumCard small{display:block;font-size:11.5px;font-weight:750;line-height:1.3;opacity:.94}
+.sumCard .sumHint{display:block;margin-top:3px;font-size:11px;font-weight:1000;color:#8be9ff}
+#carPanel{position:fixed;inset:0;z-index:38;display:none;align-items:center;justify-content:center;background:rgba(3,5,18,.78);backdrop-filter:blur(6px);padding:10px}
+.carCard{width:min(940px,98vw);max-height:96vh;overflow:auto;background:linear-gradient(160deg,rgba(20,30,72,.98),rgba(7,11,32,.98));border:1px solid #ffd16688;border-radius:24px;padding:12px 16px;box-shadow:0 24px 70px #000d}
+.carCard h2{margin:0;text-align:center;font-size:clamp(24px,4.6vw,38px);font-style:italic;color:#ffe66d;text-shadow:0 0 22px #ff7b0088}
+#carDetail{text-align:center;font-weight:900;color:#8be9ff;margin:3px 0 8px;font-size:14px}
+#carUseBtn{min-width:min(420px,90vw);min-height:54px;font-size:20px}
+.diffLap{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.diffLap .sec{margin-top:6px}
+@media (orientation:landscape){
+ #menu{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);grid-template-areas:"top top" "logo logo" "summary race" "start race" "career daily";align-content:center;overflow:hidden;gap:6px 12px;padding:8px 14px}
+ .logo{grid-area:logo}.steps{display:none}
+ #racePanel{grid-area:race;align-self:stretch}
+ #startRow{grid-area:start;align-self:start;width:100%}
+ #careerLine{grid-area:career;align-self:center;text-align:left}
+ #dailyLine{grid-area:daily;align-self:center}
+ #startBtn{flex:1 1 100%}
+ #startRow .ghost{flex:1 1 28%;min-width:0}
+}
+@media (orientation:landscape) and (max-height:520px){
+ #menu{gap:5px 10px;padding:6px 12px}
+ .topBtn{min-height:36px;font-size:13px;padding:5px 10px}
+ .logo .apex{font-size:25px}.logo .vel{font-size:14px}
+ .sumCard{padding:7px 10px 6px 27px;border-radius:15px}
+ .sumCard:before{left:9px;top:11px;width:11px;height:11px}
+ .sumCard b{font-size:19px}.sumCard small{font-size:10.8px;line-height:1.28}
+ #startBtn{min-height:50px;font-size:19px}
+ #startRow{gap:6px;padding:6px}
+ #startRow .ghost{min-height:44px;font-size:10px}
+ #racePanel{padding:7px 9px}
+ #racePanel .sec{font-size:10px;margin:2px 2px 3px}
+ #tracks .card{padding:5px 7px;font-size:11.5px}
+ #tracks .card .thumb{height:24px}
+ #tracks .card small{display:block;font-size:9.3px}
+ #modes .card{flex:1 1 0;padding:5px 6px;font-size:11px;text-align:center}
+ #modes .card small{display:block;font-size:9px}
+ .diffLap .segRow{gap:5px;margin:2px 0}
+ .diffLap .segBtn{min-height:34px;padding:4px 8px;font-size:11.5px;flex:1 1 0}
+ #careerLine,#dailyLine{font-size:10.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #dailyLine{padding:3px 9px}
+ /* panel mobil muat satu layar, tanpa scroll */
+ .carCard{overflow:hidden;padding:8px 14px}
+ .carCard h2{font-size:25px}
+ #carDetail{font-size:12.5px;margin:2px 0 5px}
+ #cars .card{padding:5px 9px;font-size:13px}
+ #cars .card small{font-size:10.5px}
+ #cars .bar{font-size:8.5px;margin-top:2px}
+ #carPreview{height:82px;width:min(470px,100%)}
+ .carCard .tune{gap:4px 10px;margin-top:4px!important;flex-wrap:nowrap}
+ .carCard .tune label{font-size:11px;white-space:nowrap}
+ .carCard input[type=range]{width:52px;height:20px}
+ .carCard .sw{width:24px;height:24px}
+ .carCard .customRow{gap:5px;margin-top:4px;flex-wrap:nowrap;overflow:hidden}
+ .carCard .customRow .miniBtn{min-height:34px;padding:4px 8px;font-size:11px;white-space:nowrap}
+ .carCard .customRow input{width:66px;padding:6px;font-size:12px}
+ #carUseBtn{min-height:44px;font-size:17px;margin-top:6px}
+ /* panel pemain muat satu layar, tanpa scroll */
+ .charCard{overflow:hidden;padding:8px 14px}
+ .charCard h2{font-size:24px}
+ .charSub{display:none}
+ .charWrap{gap:12px;margin-top:4px}
+ #charPreview{height:158px}
+ #charBubble{font-size:12px;padding:5px 8px}
+ #charName{font-size:20px}
+ #charDesc{font-size:11.5px;margin:1px 0 5px}
+ #charPickBtn{min-height:44px;font-size:17px}
+ .charGrid{gap:6px}
+ .charCell{padding:4px 3px 5px;font-size:12.5px}
+ .charCell canvas{height:56px;max-width:76px}
+ .charCell small{font-size:9.8px}
+ .outfitBox{margin-top:6px;padding:6px 9px}
+ .outfitBox .sec{font-size:10px;margin-bottom:3px}
+ .swRow{gap:5px;margin:3px 0;flex-wrap:nowrap}
+ .swRow label{font-size:11.5px;min-width:64px}
+ .osw{width:25px;height:25px}
+ .outfitBox .miniBtn{min-height:36px;padding:5px 9px;font-size:11.5px;white-space:nowrap}
+ .charRight .row{margin-top:6px!important}
+ #charCloseBtn{min-height:38px;font-size:13px;padding:6px 16px}
+}
+
+/* ---------- MENU RINGKAS fit fix (screenshot 844x390) ---------- */
+@media (orientation:landscape) and (max-height:520px){
+ #selSummary{grid-template-columns:1fr;gap:6px}
+ .sumCard{display:grid;grid-template-columns:118px 1fr;grid-template-areas:"lbl hint" "name detail";align-items:center;column-gap:8px;padding:6px 10px 6px 27px}
+ .sumCard .sumLbl{grid-area:lbl}
+ .sumCard b{grid-area:name;font-size:18px}
+ .sumCard small{grid-area:detail;font-size:10.8px;line-height:1.25}
+ .sumCard .sumHint{grid-area:hint;text-align:right;margin:0;font-size:10px}
+ #startRow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+ #startBtn{grid-column:1/-1;min-height:48px}
+ #startRow .ghost{min-height:38px;font-size:11px;flex-direction:row;gap:5px;padding:4px 6px}
+ #startRow .ghost span:first-child{font-size:17px!important}
+ #tracks .card .thumb{height:18px}
+ #modes .card.sel:after,#tracks .card.sel:after{content:'✓';padding:2px 7px}
+ #carPreview{height:94px}
+ .charCard{position:relative}
+ .charRight .row{display:contents}
+ #charCloseBtn{position:absolute;top:8px;right:10px;min-height:36px;z-index:2}
+ .charCell canvas{height:44px;max-width:62px}
+ .charCell{font-size:12px;padding:3px 3px 4px}
+ .charCell small{font-size:9.5px}
+ .outfitBox>div:last-child{display:none}
+ .osw{width:22px;height:22px}
+ .outfitBox .miniBtn{min-height:33px;font-size:10.8px;padding:4px 7px}
+ .swRow{margin:2px 0}
+ #charPreview{height:150px}
+}
+
+@media (orientation:landscape) and (max-height:520px){
+ #menu{padding:4px 12px;gap:4px 10px}
+ .sumCard{grid-template-columns:104px 1fr;padding:5px 10px 5px 27px}
+ .sumCard .sumLbl{font-size:9.3px;letter-spacing:1px;white-space:nowrap}
+ .sumCard small{font-size:10.4px}
+ #modes .card{font-size:10.5px;padding:4px 5px}
+ #carPreview{height:100px}
+ #carDetail{font-size:11.8px}
+ .carCard{padding:7px 14px}
+}
+
+@media (orientation:landscape) and (max-height:520px){
+ #modes .card.sel{padding-right:30px}
+ #carPreview{object-fit:contain;background:#101736;border-radius:14px}
+}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="rotateHint"><div class="phone">📱</div><h1>Putar HP jadi horizontal bos 🏎️</h1><p>Apex Velocity dimainkan landscape saja,<br>biar menu &amp; tombol GAS / REM / belok jelas terpisah.</p></div>
@@ -439,10 +573,28 @@ body.contrast #boostLbl,body.contrast #lapTime{color:#ffe66d}
 </div>
 <div id="cine"><div class="bar top"></div><div class="bar bot"></div><div id="cineTxt"><div id="cineKicker"></div><div id="cineTitle"></div><div id="cineSub"></div></div><div id="replayTag">● REPLAY FINISH</div><div id="cineHint">Tap layar / Enter untuk lewati</div><div id="replayCtl"><button class="miniBtn" data-replay="auto">🎥 Auto</button><button class="miniBtn" data-replay="0">🏎️ Kejar</button><button class="miniBtn" data-replay="1">↔️ Samping</button><button class="miniBtn" data-replay="2">🔦 Depan</button><button class="miniBtn" id="replaySlow">🐌 Slow-Mo</button></div><button id="skipBtn">⏭ Lewati</button></div>
 <div id="menu" style="display:none">
+ <div id="topBar"><button class="topBtn" id="charBtn" type="button">👤 <span>Ganti Pemain</span><b id="charBtnLbl"></b></button><button class="topBtn" id="carBtn" type="button">🏎️ <span>Ganti Mobil</span><b id="carBtnLbl"></b></button></div>
  <div class="logo"><div class="apex">APEX</div><div class="vel">VELOCITY</div><div class="tag">🌅 COASTAL &amp; TOUGE ⛰️</div></div>
- <div class="steps">1️⃣ Pilih pembalap, mobil &amp; warna &nbsp;•&nbsp; 2️⃣ Pilih lintasan &amp; mode &nbsp;•&nbsp; 3️⃣ GAS! Drift di tikungan = Boost 🚀</div>
- <div class="row" id="startRow"><button class="btn" id="startBtn">🏁 GAS BALAPAN!</button><button class="btn ghost" id="charBtn"><span style="font-size:25px">🧑‍🏎️</span><span id="charBtnLbl">Pembalap</span></button><button class="btn ghost" id="boardBtn"><span style="font-size:25px">🏆</span><span>Leaderboard</span></button><button class="btn ghost" id="menuPhotoBtn"><span style="font-size:25px">📷</span><span>Foto Mode</span></button><button class="btn ghost" id="settingsBtn"><span style="font-size:25px">⚙️</span><span>Pengaturan</span></button><button class="btn ghost" id="helpBtn"><span style="font-size:25px">❓</span><span>Bantuan</span></button><button class="btn ghost" id="achBtn"><span style="font-size:25px">🏅</span><span>Trofi</span></button><button class="btn ghost" id="soundBtn"><span style="font-size:25px">🔊</span><span>Suara: Nyala</span></button></div>
- <div class="panel"><div class="sec">🏎️ GARASI 3D — geser mobil untuk memutar</div><div class="row" id="cars"></div><div style="position:relative"><canvas id="carPreview" width="860" height="264" title="Garasi 3D — geser untuk memutar mobil"></canvas>
+ <div id="selSummary">
+  <button class="sumCard" id="sumPlayer" type="button"><span class="sumLbl">🧑‍🏎️ PEMAIN TERPILIH</span><b id="sumPlayerName">-</b><small id="sumPlayerDetail">-</small><span class="sumHint">Tap untuk ganti pemain ›</span></button>
+  <button class="sumCard" id="sumCar" type="button"><span class="sumLbl">🏎️ MOBIL TERPILIH</span><b id="sumCarName">-</b><small id="sumCarDetail">-</small><span class="sumHint">Tap untuk ganti mobil ›</span></button>
+ </div>
+ <div class="row" id="startRow"><button class="btn" id="startBtn">🏁 GAS BALAPAN!</button><button class="btn ghost" id="boardBtn"><span style="font-size:25px">🏆</span><span>Leaderboard</span></button><button class="btn ghost" id="menuPhotoBtn"><span style="font-size:25px">📷</span><span>Foto Mode</span></button><button class="btn ghost" id="settingsBtn"><span style="font-size:25px">⚙️</span><span>Pengaturan</span></button><button class="btn ghost" id="helpBtn"><span style="font-size:25px">❓</span><span>Bantuan</span></button><button class="btn ghost" id="achBtn"><span style="font-size:25px">🏅</span><span>Trofi</span></button><button class="btn ghost" id="soundBtn"><span style="font-size:25px">🔊</span><span>Suara: Nyala</span></button></div>
+ <div class="panel" id="racePanel"><div class="sec">🗺️ LINTASAN</div><div class="row" id="tracks"></div>
+  <div class="sec" style="margin-top:9px">🏁 MODE</div><div class="row" id="modes"></div>
+  <div class="diffLap"><div><div class="sec">⚔️ KESULITAN</div><div class="segRow" id="diffRow">
+   <button class="miniBtn segBtn" data-diff="0">😊 Mudah</button><button class="miniBtn segBtn sel" data-diff="1">🔥 Normal</button><button class="miniBtn segBtn" data-diff="2">💀 Sulit</button></div></div><div><div class="sec">🔁 JUMLAH LAP</div><div class="segRow" id="lapRow">
+   <button class="miniBtn segBtn" data-laps="1">1 Lap</button><button class="miniBtn segBtn sel" data-laps="2">2 Lap</button><button class="miniBtn segBtn" data-laps="3">3 Lap</button></div></div></div></div>
+ <div id="careerLine"></div><div id="dailyLine"></div>
+</div>
+<div id="overlay"><div id="ovTitle"></div><div id="ovText"></div>
+ <div class="row"><button class="btn" id="ovMain">🔁 Balapan Lagi</button><button class="btn ghost" id="ovBoard"><span style="font-size:25px">🏆</span><span>Leaderboard</span></button><button class="btn ghost" id="ovPhoto"><span style="font-size:25px">📷</span><span>Foto Mode</span></button><button class="btn ghost" id="ovShare"><span style="font-size:24px">📤</span><span>Bagikan Hasil</span></button><button class="btn ghost" id="ovRestart"><span style="font-size:24px">↻</span><span>Ulang dari Awal</span></button><button class="btn ghost" id="ovMenu"><span style="font-size:24px">🏠</span><span>Kembali ke Menu</span></button></div></div>
+<div id="featurePanel"><div class="featureCard"><h2>🏆 LEADERBOARD LOKAL</h2><p>Top 10 skor di perangkat ini • tersimpan otomatis setiap finish</p><div id="boardList"></div>
+ <div class="nameRow"><label for="playerName">Nama pemain</label><input id="playerName" maxlength="18" autocomplete="off" placeholder="Pemain"><button class="miniBtn" id="saveNameBtn"><span style="font-size:24px">💾</span><span>Simpan Nama</span></button></div>
+ <div class="row"><button class="btn ghost" id="clearBoardBtn"><span style="font-size:24px">🗑️</span><span>Reset Leaderboard</span></button><button class="btn" id="closeBoardBtn"><span style="font-size:24px">✅</span><span>Tutup</span></button></div></div></div>
+<div id="carPanel"><div class="carCard">
+ <h2>🏎️ GANTI MOBIL</h2>
+ <div class="sec">🏎️ SEMUA MOBIL — tap untuk memilih, ✓ = terpilih</div><div id="carDetail"></div><div class="row" id="cars"></div><div style="position:relative"><canvas id="carPreview" width="860" height="264" title="Garasi 3D — geser untuk memutar mobil"></canvas>
 <div style="display:flex;justify-content:center;gap:8px;margin-top:2px">
 <button class="btn ghost" id="garL"><span style="font-size:24px">◀</span><span>Putar Kiri</span></button>
 <button class="btn ghost" id="garZoom"><span style="font-size:24px">🔍</span><span>Zoom Mobil</span></button>
@@ -457,22 +609,10 @@ body.contrast #boostLbl,body.contrast #lapTime{color:#ffe66d}
    <button class="miniBtn" id="spoilerBtn">🪽 Spoiler: Bawaan</button>
    <button class="miniBtn" id="neonBtn">💡 Neon: Cyan</button>
    <label style="font-weight:1000">🔖 Plat <input id="plateInput" maxlength="8" value="APEX•1"></label>
-  </div></div>
- <div class="panel"><div class="sec">🗺️ LINTASAN</div><div class="row" id="tracks"></div>
-  <div class="sec" style="margin-top:9px">🏁 MODE</div><div class="row" id="modes"></div>
-  <div class="sec" style="margin-top:9px">⚔️ TINGKAT KESULITAN</div><div class="segRow" id="diffRow">
-   <button class="miniBtn segBtn" data-diff="0">😊 Mudah</button><button class="miniBtn segBtn sel" data-diff="1">🔥 Normal</button><button class="miniBtn segBtn" data-diff="2">💀 Sulit</button></div>
-  <div class="sec">🔁 JUMLAH LAP</div><div class="segRow" id="lapRow">
-   <button class="miniBtn segBtn" data-laps="1">1 Lap</button><button class="miniBtn segBtn sel" data-laps="2">2 Lap</button><button class="miniBtn segBtn" data-laps="3">3 Lap</button></div></div>
- <div id="careerLine"></div><div id="dailyLine"></div>
-</div>
-<div id="overlay"><div id="ovTitle"></div><div id="ovText"></div>
- <div class="row"><button class="btn" id="ovMain">🔁 Balapan Lagi</button><button class="btn ghost" id="ovBoard"><span style="font-size:25px">🏆</span><span>Leaderboard</span></button><button class="btn ghost" id="ovPhoto"><span style="font-size:25px">📷</span><span>Foto Mode</span></button><button class="btn ghost" id="ovShare"><span style="font-size:24px">📤</span><span>Bagikan Hasil</span></button><button class="btn ghost" id="ovRestart"><span style="font-size:24px">↻</span><span>Ulang dari Awal</span></button><button class="btn ghost" id="ovMenu"><span style="font-size:24px">🏠</span><span>Kembali ke Menu</span></button></div></div>
-<div id="featurePanel"><div class="featureCard"><h2>🏆 LEADERBOARD LOKAL</h2><p>Top 10 skor di perangkat ini • tersimpan otomatis setiap finish</p><div id="boardList"></div>
- <div class="nameRow"><label for="playerName">Nama pemain</label><input id="playerName" maxlength="18" autocomplete="off" placeholder="Pemain"><button class="miniBtn" id="saveNameBtn"><span style="font-size:24px">💾</span><span>Simpan Nama</span></button></div>
- <div class="row"><button class="btn ghost" id="clearBoardBtn"><span style="font-size:24px">🗑️</span><span>Reset Leaderboard</span></button><button class="btn" id="closeBoardBtn"><span style="font-size:24px">✅</span><span>Tutup</span></button></div></div></div>
+  </div><div class="row"><button class="btn" id="carUseBtn" type="button">✅ PAKAI MOBIL INI</button></div>
+</div></div>
 <div id="charPanel"><div class="charCard">
- <h2>🧑‍🏎️ PILIH PEMBALAPMU</h2><div class="charSub">Tap karakter untuk preview besar • atur outfit &amp; helm • tekan PILIH, dia selebrasi bersuara! 🎉</div>
+ <h2>👤 GANTI PEMAIN</h2><div class="charSub">Semua pemain di sini • ✓ DIPILIH = yang dipakai • tap untuk preview detail, atur outfit &amp; helm, tekan PILIH 🎉</div>
  <div class="charWrap">
   <div class="charPreviewBox"><div id="charBubble"></div><canvas id="charPreview" width="420" height="520"></canvas>
    <div id="charName"></div><div id="charDesc"></div>
@@ -524,9 +664,9 @@ const $=id=>document.getElementById(id);
 function cards(id,arr,key){const el=$(id);el.innerHTML='';arr.forEach((a,i)=>{const d=document.createElement('div');d.className='card'+(sel[key]===i?' sel':'');
  let extra='';if(a.thumb)extra='<div class="thumb" style="background:'+a.thumb+'"><div class="road"></div><div class="scene">'+(a.scene||'')+'</div></div>';
  if(a.spd)extra='<div class="bar">SPD<i><b style="width:'+(a.spd*100)+'%"></b></i></div><div class="bar">DRIFT<i><b style="width:'+(a.drf*100)+'%"></b></i></div><div class="bar">GRIP<i><b style="width:'+(a.grp*100)+'%"></b></i></div>';
- d.innerHTML=extra+a.n+'<small>'+a.c+'</small>';d.onclick=()=>{sel[key]=i;cards(id,arr,key);if(key==='track')buildTrack();if(key==='car')drawPreview();beep(660,.06)};el.appendChild(d)})}
+ d.innerHTML=extra+a.n+'<small>'+a.c+'</small>';d.onclick=()=>{sel[key]=i;cards(id,arr,key);if(key==='track')buildTrack();if(key==='car')refreshCarPanel();refreshSummary();beep(660,.06)};el.appendChild(d)})}
 cards('cars',CARS,'car');cards('tracks',TRACKS,'track');cards('modes',MODES,'mode');
-const colEl=$('colors');COLORS.forEach((c,i)=>{const d=document.createElement('div');d.className='sw'+(i===0?' sel':'');d.style.background=c;d.onclick=()=>{sel.color=i;[...colEl.children].forEach((x,j)=>x.classList.toggle('sel',j===i));drawPreview();beep(760,.05)};colEl.appendChild(d)});
+const colEl=$('colors');COLORS.forEach((c,i)=>{const d=document.createElement('div');d.className='sw'+(i===0?' sel':'');d.style.background=c;d.onclick=()=>{sel.color=i;[...colEl.children].forEach((x,j)=>x.classList.toggle('sel',j===i));drawPreview();refreshCarPanel();beep(760,.05)};colEl.appendChild(d)});
 /* ================= AUDIO KAYA ================= */
 let AC=null,engOsc=null,engOsc2=null,engGain=null,windGain=null,driftGain=null,crowdGain=null,soundOn=true,musicTimer=0,noteI=0;
 function noiseBuf(){const b=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
@@ -554,7 +694,7 @@ function music(dt){if(!soundOn||!AC||state==='pause')return;musicTimer-=dt;if(mu
  beep(BASS[i],.2,'triangle',state==='race'?.10:.14,true);if(noteI%2===0)beep(ARP[i]*2,.16,'sine',state==='race'?.035:.06,true)}
 soundOn=localStorage.getItem('apexSound')!=='0';const soundLbl=()=>{$('soundBtn').innerHTML='<span style="font-size:25px">'+(soundOn?'🔊':'🔇')+'</span><span>Suara: '+(soundOn?'Nyala':'Mati')+'</span>'};soundLbl();
 $('soundBtn').onclick=e=>{soundOn=!soundOn;localStorage.setItem('apexSound',soundOn?'1':'0');soundLbl();if(soundOn){audio();beep(880,.1)}else if(engGain){engGain.gain.value=0;windGain.gain.value=0;driftGain.gain.value=0}};
-['Engine','Grip','Boost'].forEach(k=>{const el=$('t'+k);el.oninput=()=>{$('v'+k).textContent=['Rendah','Standar','Tinggi'][el.value];beep(500+el.value*160,.05)}});
+['Engine','Grip','Boost'].forEach(k=>{const el=$('t'+k);el.oninput=()=>{$('v'+k).textContent=['Rendah','Standar','Tinggi'][el.value];refreshSummary();beep(500+el.value*160,.05)}});
 
 /* ================= KARAKTER PEMBALAP ================= */
 const CHARS=[
@@ -789,7 +929,7 @@ function refreshCharPanel(){const ch=CHARS[charView],cfg=charCfg(charView);
     saveCharCustom();beep(760,.05);refreshCharPanel();drawPreview()};el.appendChild(b)})};
  mkSw('outfitSw','suit');mkSw('helmetSw','helmet');
  drawCharGrid();drawCharPreview()}
-function refreshCharBtn(){const el=$('charBtnLbl');if(el)el.textContent='Pembalap: '+CHARS[sel.char].n}
+function refreshCharBtn(){const el=$('charBtnLbl');if(el)el.textContent=CHARS[sel.char].n}
 function openChars(){charView=sel.char;charCelebT=0;$('charPanel').style.display='flex';refreshCharPanel();
  if(charAnim)cancelAnimationFrame(charAnim);
  let lastT=performance.now();
@@ -805,7 +945,7 @@ function pickChar(){sel.char=charView;localStorage.setItem('apexChar',sel.char);
   col:['#ffd166','#00e5ff','#ff5400','#2ec4b6','#ff5d8f'][Math.floor(Math.random()*5)]}));
  audio();cheer();beep(784,.16);setTimeout(()=>beep(1046,.2),140);setTimeout(()=>beep(1318,.3),300);
  if(settings.vibrate&&navigator.vibrate)navigator.vibrate([60,40,90]);
- speakChar(sel.char);refreshCharPanel();drawPreview();careerLine()}
+ speakChar(sel.char);refreshCharPanel();drawPreview();careerLine();refreshSummary()}
 $('charBtn').onclick=()=>{audio();openChars()};
 $('charCloseBtn').onclick=()=>{$('charPanel').style.display='none';beep(620,.06)};
 $('charPickBtn').onclick=pickChar;
@@ -1014,7 +1154,7 @@ function unlockAch(id){const a=loadAch();if(!a.includes(id)){a.push(id);localSto
 function dailyChallenge(){const d=new Date(),seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
  return{key:d.toISOString().slice(0,10),track:seed%3,mode:seed%4,target:4500+(seed%5)*900}}
 function refreshDaily(){const c=dailyChallenge(),done=loadTotals().dailyDone===c.key;
- $('dailyLine').textContent=(done?'✅ Tantangan harian selesai: ':'📅 Tantangan harian: ')+TRACKS[c.track].n+' • '+MODES[c.mode].n+' • target skor '+c.target.toLocaleString('id-ID')+(done?'':' • bonus +1.000')}
+ $('dailyLine').textContent=(done?'✅ Harian selesai: ':'📅 Harian: ')+TRACKS[c.track].n+' • '+MODES[c.mode].n+' • target '+c.target.toLocaleString('id-ID')+(done?'':' • bonus +1.000')}
 function showAch(){const got=loadAch(),t=loadTotals(),c=dailyChallenge();
  showInfo('🏅 TROFI & KARIER',`<p style="text-align:center;font-weight:900">Level ${1+Math.floor(career/5000)} • ⭐ ${career.toLocaleString('id-ID')} poin karier • 🏁 ${t.races} balapan • 🏆 ${t.wins} kemenangan • 🥉 ${t.podiums} podium<br>📅 Hari ini: ${TRACKS[c.track].n} • ${MODES[c.mode].n} • target ${c.target.toLocaleString('id-ID')}</p>
  <div class="achGrid">${ACH.map(a=>`<div class="ach ${got.includes(a[0])?'on':''}"><b>${got.includes(a[0])?'✅':'🔒'} ${a[1]}</b>${a[2]}</div>`).join('')}</div>`)}
@@ -1027,7 +1167,7 @@ $('liveryBtn').onclick=()=>{custom.livery=(custom.livery+1)%LIVERIES.length;save
 $('wheelBtn').onclick=()=>{custom.wheel=(custom.wheel+1)%WHEELS.length;saveCustom();beep(820,.05)};
 $('spoilerBtn').onclick=()=>{custom.spoiler=(custom.spoiler+1)%SPOILERS.length;saveCustom();beep(880,.05)};
 $('neonBtn').onclick=()=>{const i=NEONS.findIndex(n=>n[1]===custom.neon),n=NEONS[(i+1)%NEONS.length];custom.neon=n[1];custom.neonName=n[0];saveCustom();beep(940,.05)};
-$('plateInput').oninput=e=>{custom.plate=(e.target.value.toUpperCase().replace(/[^A-Z0-9• -]/g,'').slice(0,8)||'APEX•1');localStorage.setItem('apexCustom',JSON.stringify(custom));drawPreview()};
+$('plateInput').oninput=e=>{custom.plate=(e.target.value.toUpperCase().replace(/[^A-Z0-9• -]/g,'').slice(0,8)||'APEX•1');localStorage.setItem('apexCustom',JSON.stringify(custom));drawPreview();refreshSummary()};
 document.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{sel.diff=+b.dataset.diff;document.querySelectorAll('[data-diff]').forEach(x=>x.classList.toggle('sel',x===b));beep(700+sel.diff*120,.06)});
 document.querySelectorAll('[data-laps]').forEach(b=>b.onclick=()=>{sel.laps=+b.dataset.laps;document.querySelectorAll('[data-laps]').forEach(x=>x.classList.toggle('sel',x===b));beep(760+sel.laps*70,.06)});
 $('ovShare').onclick=async()=>{const text=lastResultText||'Apex Velocity: Coastal & Touge';
@@ -1830,7 +1970,31 @@ function cineScene(){
 $('skipBtn').onclick=e=>{e.stopPropagation();audio();beep(880,.08);endCine()};
 $('cine').addEventListener('pointerdown',()=>{audio();endCine()});
 addEventListener('keydown',e=>{if((state==='intro'||state==='outro')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();endCine()}});
-refreshCustom();refreshDaily();applySettings();drawPreview();careerLine();buildTrack();updateHUD();
+
+/* ================= MENU RINGKAS: ringkasan terpilih + panel mobil ================= */
+const COLOR_NAMES=['Merah','Kuning Emas','Biru Langit','Toska','Ungu','Kuning Lemon','Putih'];
+function refreshSummary(){try{
+ const ch=CHARS[sel.char],cfg=charCfg(sel.char),car=CARS[sel.car];
+ $('sumPlayerName').textContent=ch.n;
+ $('sumPlayerDetail').textContent=ch.age+' • '+ch.trait+' • Outfit '+OUTFIT_STYLES[cfg.style]+' • Helm '+HELMET_STYLES[cfg.hstyle];
+ $('sumPlayer').style.setProperty('--dot',cfg.suit);
+ $('charBtnLbl').textContent=ch.n;
+ const tun=['Rendah','Standar','Tinggi'];
+ $('sumCarName').textContent=car.n;
+ $('sumCarDetail').textContent=car.c+' • Warna '+(COLOR_NAMES[sel.color]||'')+' • Plat '+custom.plate;
+ $('sumCar').style.setProperty('--dot',COLORS[sel.color]);
+ $('carBtnLbl').textContent=car.n;
+ const cd=$('carDetail');
+ if(cd)cd.textContent='✓ DIPILIH: '+car.n+' — '+car.c+' • SPD '+Math.round(car.spd*100)+' • DRIFT '+Math.round(car.drf*100)+' • GRIP '+Math.round(car.grp*100)+' • Warna '+(COLOR_NAMES[sel.color]||'')+' • Plat '+custom.plate;
+}catch(e){}}
+function refreshCarPanel(){cards('cars',CARS,'car');refreshSummary();drawPreview()}
+function openCars(){$('carPanel').style.display='flex';refreshCarPanel();beep(720,.07)}
+function closeCars(){$('carPanel').style.display='none';refreshSummary();beep(620,.06)}
+$('carBtn').onclick=()=>{audio();openCars()};
+$('sumCar').onclick=()=>{audio();openCars()};
+$('sumPlayer').onclick=()=>{audio();openChars()};
+$('carUseBtn').onclick=closeCars;
+refreshCustom();refreshDaily();applySettings();drawPreview();careerLine();buildTrack();updateHUD();refreshSummary();
 $('cine').style.display='block';$('hud').style.display='none';speed=52;
 let last=performance.now();
 function loop(now){let rawDt=(now-last)/1000,dt=Math.min(.05,rawDt);last=now;
@@ -1847,5 +2011,5 @@ window.__apex={resetRace,finish,toMenu,pause,endCine,get cineT(){return cineT},s
  setSpeed:v=>speed=v,get pos(){return pos},get playerX(){return playerX},get segs(){return segments.length},get trackLen(){return trackLen},advance:s=>{for(let t=0;t<s;t+=.016)update(.016)},keys,loadBoard,addLeaderboard,boardHTML,showLeaderboard,enterPhoto,exitPhoto,capturePhoto,get photoAngle(){return photoAngle},setPhotoAngle:v=>{photoAngle=v;applyPhotoFilter()},get photoFilter(){return photoFilter},setPhotoFilter:v=>{photoFilter=v;applyPhotoFilter()},
  settings,custom,showSettings,showHelp,showAch,refreshDaily,dailyChallenge,get raceStats(){return raceStats},
  get tireWear(){return tireWear},setTireWear:v=>tireWear=v,get items(){return items},standingsHTML,
- get driftChain(){return driftChain},setDriftChain:v=>driftChain=v,CHARS,openChars,pickChar,drawRacer,charCfg,get charView(){return charView},setCharView:v=>{charView=v;refreshCharPanel()}};
+ get driftChain(){return driftChain},setDriftChain:v=>driftChain=v,CHARS,openChars,pickChar,drawRacer,charCfg,openCars,closeCars,refreshSummary,refreshCarPanel,get charView(){return charView},setCharView:v=>{charView=v;refreshCharPanel()}};
 </script></body></html>
