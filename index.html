@@ -555,6 +555,20 @@ body.contrast #boostLbl,body.contrast #lapTime{color:#ffe66d}
  #modes .card.sel{padding-right:30px}
  #carPreview{object-fit:contain;background:#101736;border-radius:14px}
 }
+
+/* ---------- TOMBOL DOWNLOAD APK BESAR DI MENU UTAMA ---------- */
+#apkBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:linear-gradient(180deg,#b6ff5e,#3ddc38 48%,#0e9f4e);color:#052b12;box-shadow:0 10px 30px #3ddc3866,0 4px 0 #076b32,inset 0 2px 0 #fff9;border:2px solid #eaffea;min-height:54px;padding:10px 22px;font-size:19px;line-height:1.05;text-align:center}
+#apkBtn .apkIco{font-size:27px;line-height:1}
+#apkBtn small{display:block;font-size:11px;letter-spacing:1.6px;font-style:normal}
+@media (orientation:landscape) and (max-height:520px){
+ #startRow{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #startBtn{grid-column:span 2;min-width:0}
+ #apkBtn{grid-column:span 1;min-width:0;min-height:48px;padding:5px 4px;font-size:13px;letter-spacing:.3px;gap:3px}
+ #startRow .ghost{font-size:10px;min-width:0}
+ #startRow .ghost span:first-child{font-size:15px!important}
+ #apkBtn .apkIco{font-size:19px}
+ #apkBtn small{font-size:9.5px;letter-spacing:1.2px}
+}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="rotateHint"><div class="phone">📱</div><h1>Putar HP jadi horizontal bos 🏎️</h1><p>Apex Velocity dimainkan landscape saja,<br>biar menu &amp; tombol GAS / REM / belok jelas terpisah.</p></div>
@@ -579,7 +593,7 @@ body.contrast #boostLbl,body.contrast #lapTime{color:#ffe66d}
   <button class="sumCard" id="sumPlayer" type="button"><span class="sumLbl">🧑‍🏎️ PEMAIN TERPILIH</span><b id="sumPlayerName">-</b><small id="sumPlayerDetail">-</small><span class="sumHint">Tap untuk ganti pemain ›</span></button>
   <button class="sumCard" id="sumCar" type="button"><span class="sumLbl">🏎️ MOBIL TERPILIH</span><b id="sumCarName">-</b><small id="sumCarDetail">-</small><span class="sumHint">Tap untuk ganti mobil ›</span></button>
  </div>
- <div class="row" id="startRow"><button class="btn" id="startBtn">🏁 GAS BALAPAN!</button><button class="btn ghost" id="boardBtn"><span style="font-size:25px">🏆</span><span>Leaderboard</span></button><button class="btn ghost" id="menuPhotoBtn"><span style="font-size:25px">📷</span><span>Foto Mode</span></button><button class="btn ghost" id="settingsBtn"><span style="font-size:25px">⚙️</span><span>Pengaturan</span></button><button class="btn ghost" id="helpBtn"><span style="font-size:25px">❓</span><span>Bantuan</span></button><button class="btn ghost" id="achBtn"><span style="font-size:25px">🏅</span><span>Trofi</span></button><button class="btn ghost" id="soundBtn"><span style="font-size:25px">🔊</span><span>Suara: Nyala</span></button></div>
+ <div class="row" id="startRow"><button class="btn" id="startBtn">🏁 GAS BALAPAN!</button><a class="btn" id="apkBtn" href="https://adyshinyo.github.io/apex-velocity/apex-velocity.apk" download="apex-velocity.apk" aria-label="Download APK Android Apex Velocity"><span class="apkIco">⬇️</span><span>DOWNLOAD APK<small>ANDROID • GRATIS</small></span></a><button class="btn ghost" id="boardBtn"><span style="font-size:25px">🏆</span><span>Leaderboard</span></button><button class="btn ghost" id="menuPhotoBtn"><span style="font-size:25px">📷</span><span>Foto Mode</span></button><button class="btn ghost" id="settingsBtn"><span style="font-size:25px">⚙️</span><span>Pengaturan</span></button><button class="btn ghost" id="helpBtn"><span style="font-size:25px">❓</span><span>Bantuan</span></button><button class="btn ghost" id="achBtn"><span style="font-size:25px">🏅</span><span>Trofi</span></button><button class="btn ghost" id="soundBtn"><span style="font-size:25px">🔊</span><span>Suara: Nyala</span></button></div>
  <div class="panel" id="racePanel"><div class="sec">🗺️ LINTASAN</div><div class="row" id="tracks"></div>
   <div class="sec" style="margin-top:9px">🏁 MODE</div><div class="row" id="modes"></div>
   <div class="diffLap"><div><div class="sec">⚔️ KESULITAN</div><div class="segRow" id="diffRow">
