@@ -189,8 +189,241 @@ body.contrast #boostLbl,body.contrast #lapTime{color:#ffe66d}
 .podCharWrap div{font-weight:1000;color:#ffe66d;font-size:15px}
 @media(max-width:760px){.charWrap{flex-direction:column}.charPreviewBox{flex:none}#charPreview{height:240px}.charGrid{grid-template-columns:repeat(3,1fr)}}
 @media(max-height:520px){#charPreview{height:45vh}#charBubble{font-size:12.5px;padding:5px 8px}#charName{font-size:21px}#charDesc{font-size:12px;margin:1px 0 5px}.charCell canvas{height:82px}.charCard{padding:8px 12px}.charSub{display:none}#charPickBtn{min-height:50px;font-size:19px}}
+
+/* ---------- PORTRAIT + HUD MINIMAL (fix screenshot HP Nyo) ---------- */
+#msg:empty{display:none}
+#startRow{position:sticky;top:4px;z-index:3}
+@media (orientation:portrait){
+ /* ===== HUD minimal portrait: mobil terlihat, tidak numpuk ===== */
+ #pos{top:8px;left:8px;font-size:17px;padding:5px 10px;border-radius:11px}
+ #lap{top:8px;left:80px;font-size:11px;padding:7px 8px;border-radius:11px;white-space:nowrap}
+ #time{top:8px;right:58px;font-size:15px;padding:5px 9px;border-radius:11px}
+ #pauseBtn{top:8px;right:8px;width:44px;height:44px;font-size:17px}
+ #score{top:46px;right:8px;font-size:11px;padding:4px 8px;border-radius:10px}
+ #lapTime{display:none}
+ #photoBtn{top:46px;left:8px;width:52px;min-height:44px;font-size:10px;padding:4px;border-radius:13px}
+ #photoBtn span{font-size:18px!important}
+ #standings{top:98px;right:8px;width:122px;font-size:10.5px;line-height:1.3;padding:4px 7px;border-radius:12px;background:rgba(5,8,25,.58)}
+ #fpsPill{top:98px;left:8px;font-size:10px;padding:4px 7px}
+ #msg{top:64px;font-size:16px;padding:4px 14px;max-width:94vw;white-space:normal;text-align:center;line-height:1.15}
+ #curveWarn{top:112px;font-size:19px}
+ #countBig{top:30%}
+ #gauge{width:92px;height:92px;right:8px;bottom:120px}
+ #boostWrap{right:12px;bottom:106px;width:84px;height:12px}
+ #boostLbl{display:none}
+ #mini{left:8px;bottom:120px;width:84px;height:60px;border-radius:11px}
+ .ctl{bottom:10px;gap:5px}
+ #leftCtl{left:8px}#rightCtl{right:8px}
+ .pad{width:calc(54px*var(--ctlScale));height:calc(54px*var(--ctlScale));font-size:20px}
+ .pad.big{width:calc(62px*var(--ctlScale));height:calc(62px*var(--ctlScale))}
+ .pad small{font-size:9px}
+ #pitBtn{bottom:78px!important;font-size:13px!important;min-height:42px!important;padding:7px 14px!important}
+ #pitBtn span{font-size:18px!important}
+ #driftWrap{bottom:196px;width:min(260px,68vw)}
+ /* ===== MENU portrait: muat satu layar TANPA scroll ===== */
+ #menu{grid-template-columns:1fr;align-content:start;gap:5px;padding:6px 8px;overflow:hidden}
+ .logo{display:flex;align-items:baseline;justify-content:center;gap:9px}
+ .logo .apex{font-size:30px}
+ .logo .vel{font-size:16px;letter-spacing:5px}
+ .logo .tag{display:none}
+ .steps{display:none}
+ #startRow{top:0;padding:6px;gap:5px;border-radius:18px}
+ #startBtn{flex:1 1 100%;min-height:48px;padding:9px 10px;font-size:20px}
+ #startRow .ghost{flex:1 1 0;min-width:0;min-height:46px;padding:4px 2px;font-size:9.5px;flex-direction:column;gap:1px;border-radius:14px}
+ #startRow .ghost span:first-child{font-size:19px!important;line-height:1}
+ .panel{padding:6px 8px;border-radius:16px}
+ .sec{font-size:10.5px;letter-spacing:1.6px;margin:0 2px 4px}
+ .row{gap:6px}
+ .card{padding:5px 7px;border-radius:12px;font-size:11.5px;line-height:1.15}
+ .card small{font-size:9.5px;margin-top:1px}
+ .card .thumb{height:30px;margin-bottom:4px}
+ .thumb .scene{font-size:15px;gap:4px}
+ .bar{font-size:8px;margin-top:2px;gap:4px}
+ .bar i{height:4px}
+ #carPreview{height:78px;width:min(340px,100%)}
+ #garL,#garZoom,#garR{display:none}
+ .tune{gap:6px 10px;margin-top:5px!important}
+ .tune label{font-size:11px}
+ input[type=range]{width:64px;height:22px}
+ .sw{width:26px;height:26px;border-width:2px}
+ .customRow{gap:5px;margin-top:5px;flex-wrap:nowrap;overflow:hidden}
+ .customRow .miniBtn{min-height:38px;padding:5px 7px;font-size:11px;border-radius:12px;white-space:nowrap}
+ .customRow label{font-size:11px;white-space:nowrap}
+ .customRow input{width:74px;padding:7px 6px;font-size:12px}
+ #modes .card{flex:1 1 0}
+ #modes .card small{display:none}
+ .segRow{gap:5px;margin:3px 0}
+ .segBtn{min-height:38px;padding:5px 10px;font-size:12.5px;border-radius:13px}
+ #careerLine{font-size:12px;line-height:1.2}
+ #dailyLine{font-size:11.5px;padding:5px 10px;line-height:1.2}
+ /* overlay / panel portrait */
+ #ovTitle{font-size:30px}
+ #ovText{max-height:54vh;padding:9px 10px;font-size:13.5px}
+ .statGrid{grid-template-columns:repeat(3,1fr)}
+ #overlay .btn,#overlay .ghost{min-height:46px;font-size:14px;padding:8px 13px}
+ .featureCard,.infoCard,.charCard{max-height:94vh;padding:10px 11px}
+ #charPreview{height:190px}
+ .charCell canvas{height:84px}
+ #photoUI{gap:5px;padding:7px}
+ #photoUI .miniBtn{min-height:44px;padding:6px 9px;font-size:12.5px}
+ #photoUI label{display:none}
+ .setGrid,.helpGrid{grid-template-columns:1fr}
+ .achGrid{grid-template-columns:repeat(2,1fr)}
+}
+@media (orientation:landscape) and (max-height:520px){
+ /* HUD landscape ringkas, mobil bebas di tengah */
+ #pos{top:8px;left:8px;font-size:19px;padding:5px 11px}
+ #lap{top:50px;left:8px;font-size:11.5px;padding:5px 9px}
+ #lapTime{top:82px;left:8px;font-size:10.5px;padding:4px 8px}
+ #photoBtn{top:112px;left:8px;width:60px;min-height:48px;font-size:11px;padding:5px}
+ #photoBtn span{font-size:19px!important}
+ #time{top:8px;right:66px;font-size:16px;padding:5px 10px}
+ #pauseBtn{top:8px;right:8px;width:50px;height:50px}
+ #score{top:50px;right:8px;font-size:12px;padding:5px 9px}
+ #standings{top:82px;right:8px;width:138px;font-size:10.5px;padding:5px 8px;background:rgba(5,8,25,.6)}
+ #msg{top:10px;font-size:19px;padding:4px 16px;max-width:46vw;white-space:normal;text-align:center;line-height:1.15}
+ #curveWarn{top:19%;font-size:21px}
+ #gauge{width:96px;height:96px;right:10px;bottom:122px}
+ #boostWrap{right:14px;bottom:108px;width:88px;height:13px}
+ #boostLbl{display:none}
+ #mini{left:10px;bottom:104px;width:92px;height:66px}
+ .ctl{bottom:10px;gap:8px}
+ #leftCtl{left:10px}#rightCtl{right:10px}
+ #pitBtn{bottom:12px!important;font-size:13px!important;min-height:44px!important;padding:8px 15px!important}
+ #pitBtn span{font-size:19px!important}
+ #driftWrap{bottom:96px}
+ /* menu landscape ringkas */
+ #menu{gap:5px 10px;padding:6px 12px}
+ .logo .apex{font-size:27px}
+ .logo .vel{font-size:14px;letter-spacing:5px}
+ #startRow{padding:6px 8px;gap:6px}
+ #startRow .btn{min-height:46px}
+ #startRow .ghost{min-height:46px;font-size:13px;padding:7px 12px}
+ #startRow .ghost span:first-child{font-size:19px!important}
+}
+
+/* ---------- HORIZONTAL SAJA (keputusan Nyo) ---------- */
+#rotateHint{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:radial-gradient(ellipse at center,#1b2a5e,#070b1d 75%)}
+#rotateHint .phone{font-size:84px;animation:rotPhone 1.6s ease-in-out infinite alternate}
+@keyframes rotPhone{from{transform:rotate(0)}to{transform:rotate(90deg)}}
+#rotateHint h1{margin:0;font-size:30px;font-style:italic;color:#ffe66d;text-shadow:0 4px 18px #000}
+#rotateHint p{margin:0;font-size:16px;font-weight:800;opacity:.92;line-height:1.45}
+@media (orientation:portrait){
+ #rotateHint{display:flex}
+ #menu{grid-template-columns:minmax(0,1fr)}
+ .panel,#startRow,#careerLine,#dailyLine{min-width:0;max-width:100%}
+}
+@media (orientation:landscape) and (max-height:520px){
+ /* kontrol terpisah jelas: belok kiri, REM/BOOST/GAS kanan */
+ .ctl{gap:14px;align-items:flex-end}
+ #leftCtl .pad{width:calc(68px*var(--ctlScale));height:calc(68px*var(--ctlScale));font-size:25px}
+ #leftCtl .pad[data-k=drift]{width:calc(56px*var(--ctlScale));height:calc(56px*var(--ctlScale));font-size:21px}
+ #rightCtl{gap:16px}
+ #rightCtl .pad{width:calc(62px*var(--ctlScale));height:calc(62px*var(--ctlScale));font-size:23px}
+ #rightCtl .pad[data-k=boost]{width:calc(56px*var(--ctlScale));height:calc(56px*var(--ctlScale));font-size:21px}
+ #rightCtl .pad.big{width:calc(84px*var(--ctlScale));height:calc(84px*var(--ctlScale));font-size:27px}
+ .pad small{font-size:10px}
+ #gauge{bottom:110px}
+ #boostWrap{bottom:98px}
+ #mini{bottom:98px}
+ /* menu landscape muat satu layar, tidak numpuk */
+ #menu{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);align-content:start;gap:4px 10px;padding:5px 10px;overflow-y:auto}
+ .logo{display:flex;align-items:baseline;justify-content:center;gap:10px}
+ .logo .tag{display:inline;font-size:11px;letter-spacing:2px}
+ .steps{display:none}
+ #startRow{flex-wrap:nowrap;min-width:0}
+ #startBtn{flex:0 0 auto;font-size:17px;padding:9px 20px;white-space:nowrap}
+ #startRow .ghost{flex:1 1 0;min-width:0;font-size:11.5px;padding:6px 5px;white-space:nowrap;overflow:hidden}
+ #startRow .ghost span:first-child{font-size:17px!important}
+ .panel{min-width:0;padding:6px 8px;border-radius:16px}
+ .sec{font-size:10px;letter-spacing:1.6px;margin:0 2px 3px}
+ .row{gap:6px}
+ .card{min-width:0;padding:5px 7px;border-radius:12px;font-size:11.5px;line-height:1.15}
+ .card small{font-size:9.5px;margin-top:1px}
+ .card .thumb{height:26px;margin-bottom:4px}
+ .thumb .scene{font-size:14px;gap:4px}
+ .bar{font-size:8px;margin-top:2px;gap:4px}
+ .bar i{height:4px}
+ #carPreview{height:62px;width:min(320px,100%)}
+ #garL,#garZoom,#garR{display:none}
+ .tune{gap:5px 10px;margin-top:4px!important}
+ .tune label{font-size:11px}
+ input[type=range]{width:62px;height:20px}
+ .sw{width:24px;height:24px;border-width:2px}
+ .customRow{gap:5px;margin-top:4px;flex-wrap:nowrap;overflow:hidden}
+ .customRow .miniBtn{min-height:34px;padding:4px 7px;font-size:10.5px;border-radius:11px;white-space:nowrap}
+ .customRow label{font-size:11px;white-space:nowrap}
+ .customRow input{width:68px;padding:6px;font-size:12px}
+ .segRow{gap:5px;margin:3px 0}
+ .segBtn{min-height:36px;padding:5px 10px;font-size:12px;border-radius:12px}
+ #careerLine{grid-column:auto;font-size:11.5px;align-self:center;text-align:right}
+ #dailyLine{grid-column:auto;font-size:11px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center}
+}
+
+/* ---------- MENU LANDSCAPE FIT SATU LAYAR ---------- */
+@media (orientation:landscape) and (max-height:520px){
+ #menu{grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr);overflow:hidden}
+ .logo{line-height:1}
+ .logo .apex{font-size:24px}
+ #startRow{min-width:0;max-width:100%;padding:5px 7px}
+ #startBtn{font-size:16px;padding:8px 16px;min-height:44px}
+ #startRow .ghost{min-height:44px}
+ #startRow .ghost span:last-child{overflow:hidden;text-overflow:ellipsis}
+ #carPreview{height:46px}
+ .card .bar{margin-top:1px}
+ .tune{flex-wrap:nowrap;gap:5px 8px}
+ .tune .row{flex-wrap:nowrap;gap:5px}
+ .sw{width:22px;height:22px}
+ .tune label{white-space:nowrap;font-size:10.5px}
+ input[type=range]{width:42px;height:18px}
+ .tuneVal{font-size:10.5px}
+ .customRow{justify-content:flex-start}
+ .customRow .miniBtn{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;min-height:32px}
+ .customRow label{flex:0 0 auto}
+ .customRow input{width:60px}
+ #tracks .card small,#modes .card small{display:none}
+ #tracks .card .thumb{height:20px}
+ .segBtn{min-height:32px}
+ .sec{margin-bottom:2px}
+ #careerLine,#dailyLine{font-size:10.5px;line-height:1.15}
+ #dailyLine{padding:3px 9px}
+}
+
+@media (orientation:landscape) and (max-height:520px){
+ #menu{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);padding-bottom:3px}
+ .logo .apex{font-size:22px}
+ #startRow .ghost{flex-direction:column;gap:0;font-size:9.5px;padding:3px 2px;min-height:42px}
+ #startRow .ghost span:first-child{font-size:16px!important;line-height:1}
+ #startBtn{min-height:42px}
+ #carPreview{height:38px}
+ input[type=range]{width:36px}
+ #tracks .card .thumb{height:16px}
+ #modes .card{padding:4px 7px}
+ .segBtn{min-height:30px}
+ #careerLine,#dailyLine{min-width:0;max-width:100%}
+}
+
+@media (orientation:landscape) and (max-height:520px){
+ #startRow{padding:4px 6px}
+ #startRow .ghost{min-height:40px}
+ #startBtn{min-height:40px;padding:7px 16px}
+ #tracks .card .thumb{height:14px}
+ #modes .card{padding:3px 7px}
+ .segBtn{min-height:28px;padding:4px 9px}
+ .sec{font-size:9.5px}
+ #dailyLine{padding:2px 9px;font-size:10px}
+ #careerLine{font-size:10px}
+}
+
+@media (orientation:landscape) and (max-height:520px){
+ #startRow .ghost{font-size:8.8px;letter-spacing:0;padding:3px 1px}
+ #startRow .ghost span:last-child{max-width:100%}
+}
+
+@media (orientation:landscape) and (max-height:520px){#startRow{width:100%}}
 </style></head><body>
 <canvas id="cv"></canvas>
+<div id="rotateHint"><div class="phone">📱</div><h1>Putar HP jadi horizontal bos 🏎️</h1><p>Apex Velocity dimainkan landscape saja,<br>biar menu &amp; tombol GAS / REM / belok jelas terpisah.</p></div>
 <div id="hud">
  <div class="pill" id="pos">P6/6</div><div class="pill" id="lap">Lap 1/2</div>
  <div class="pill" id="time">0:00.0</div><div class="pill" id="score">Skor 0</div>
@@ -272,8 +505,8 @@ body.contrast #boostLbl,body.contrast #lapTime{color:#ffe66d}
 </div>
 <script>
 "use strict";
-const cv=document.getElementById('cv');let ctx=cv.getContext('2d');let W,H,DPR;
-function resize(){let qCap=1.6,qScale=1;try{qCap=settings.quality==='ringan'?1:settings.quality==='tinggi'?2:1.6;qScale=qualityScale}catch(e){}DPR=Math.min(devicePixelRatio||1,qCap)*qScale;const px=innerWidth*innerHeight*DPR*DPR;if(px>2600000)DPR=Math.sqrt(2600000/(innerWidth*innerHeight));W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
+const cv=document.getElementById('cv');let ctx=cv.getContext('2d');let W,H,DPR,HOR=.5;
+function resize(){let qCap=1.6,qScale=1;try{qCap=settings.quality==='ringan'?1:settings.quality==='tinggi'?2:1.6;qScale=qualityScale}catch(e){}DPR=Math.min(devicePixelRatio||1,qCap)*qScale;const px=innerWidth*innerHeight*DPR*DPR;if(px>2600000)DPR=Math.sqrt(2600000/(innerWidth*innerHeight));W=innerWidth;H=innerHeight;HOR=W<H?.36:.5;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
 addEventListener('resize',resize);resize();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
 const CARS=[
@@ -319,8 +552,8 @@ function whoosh(){if(!soundOn||!AC)return;const s=AC.createBufferSource();s.buff
 const BASS=[55,55,65.4,55,49,49,73.4,82.4],ARP=[220,261.6,329.6,440,329.6,261.6,392,493.9];
 function music(dt){if(!soundOn||!AC||state==='pause')return;musicTimer-=dt;if(musicTimer>0)return;musicTimer=.21;const i=noteI++%8;
  beep(BASS[i],.2,'triangle',state==='race'?.10:.14,true);if(noteI%2===0)beep(ARP[i]*2,.16,'sine',state==='race'?.035:.06,true)}
-soundOn=localStorage.getItem('apexSound')!=='0';$('soundBtn').textContent=soundOn?'⚙️ Suara: Nyala':'⚙️ Suara: Mati';
-$('soundBtn').onclick=e=>{soundOn=!soundOn;localStorage.setItem('apexSound',soundOn?'1':'0');e.target.textContent=soundOn?'⚙️ Suara: Nyala':'⚙️ Suara: Mati';if(soundOn){audio();beep(880,.1)}else if(engGain){engGain.gain.value=0;windGain.gain.value=0;driftGain.gain.value=0}};
+soundOn=localStorage.getItem('apexSound')!=='0';const soundLbl=()=>{$('soundBtn').innerHTML='<span style="font-size:25px">'+(soundOn?'🔊':'🔇')+'</span><span>Suara: '+(soundOn?'Nyala':'Mati')+'</span>'};soundLbl();
+$('soundBtn').onclick=e=>{soundOn=!soundOn;localStorage.setItem('apexSound',soundOn?'1':'0');soundLbl();if(soundOn){audio();beep(880,.1)}else if(engGain){engGain.gain.value=0;windGain.gain.value=0;driftGain.gain.value=0}};
 ['Engine','Grip','Boost'].forEach(k=>{const el=$('t'+k);el.oninput=()=>{$('v'+k).textContent=['Rendah','Standar','Tinggi'][el.value];beep(500+el.value*160,.05)}});
 
 /* ================= KARAKTER PEMBALAP ================= */
@@ -817,7 +1050,7 @@ function resetRace(){cv.style.filter='none';$('photoUI').style.display='none';$(
  for(let i=0;i<n;i++)ai.push({name:['Bima','Sari','Raka','Dewi','Fajar'][i],z:(i+1)*SEG*7,off:[-.55,.45,-.2,.65,0][i],sp:0,top:(52+i*2.2)*(sel.mode===1?1.04:1)*diffMul,color:COLORS[(i+2)%COLORS.length],wob:Math.random()*9,passed:false,car:i%3,agg:(.45+((i*37)%10)/18)*diffAgg,mistakeT:8+Math.random()*18,mistake:0});
  items=[];for(let i=0;i<42;i++){const z=(i+1)*trackLen/43,types=['coin','coin','boost','coin','repair','oil'];items.push({z,off:[-.62,-.25,.18,.58][(i*7+sel.track)%4],type:types[(i*5+sel.track)%types.length],taken:false})}
  $('menu').style.display='none';$('overlay').style.display='none';$('hud').style.display='block';state='count';msg('3');updateHUD()}
-$('startBtn').onclick=()=>{audio();beep(520,.1);resetRace()};
+$('startBtn').onclick=()=>{audio();beep(520,.1);try{const o=screen.orientation;if(o&&o.lock)o.lock('landscape').catch(()=>{})}catch(e){}resetRace()};
 function showOverlay(t,txt,main){$('ovTitle').textContent=t;$('ovText').innerHTML=txt;$('ovMain').textContent=main;$('overlay').style.display='flex';
  const pc=$('podChar');if(pc)drawRacer(pc.getContext('2d'),sel.char,142,292,282,1.15,'celebrate')}
 function toMenu(){cv.style.filter='none';$('photoUI').style.display='none';$('photoFrame').style.display='none';state='menu';speed=0;if(engGain){engGain.gain.value=0;windGain.gain.value=0;driftGain.gain.value=0}$('hud').style.display='none';$('overlay').style.display='none';$('menu').style.display='grid';careerLine();buildTrack();pos=0}
@@ -825,6 +1058,7 @@ $('ovMenu').onclick=toMenu;$('ovRestart').onclick=()=>{audio();resetRace()};
 $('ovMain').onclick=()=>{audio();if(state==='pause'){state='race';$('overlay').style.display='none'}else resetRace()};
 function pause(){if(state==='photo'){exitPhoto();return}if(state!=='race'&&state!=='count')return;state='pause';if(engGain){engGain.gain.value=0;windGain.gain.value=0;driftGain.gain.value=0}showOverlay('⏸ PAUSE','Istirahat dulu bos.<br>🏆 Skor '+Math.round(score)+' • Lap '+lap+'/'+sel.laps+' • P'+position()+'<br>🌀 Drift '+Math.round(driftScore)+' • ⚡ Near-miss '+raceStats.near+' • 🪙 '+raceStats.coins+'<br>🔧 Kerusakan '+Math.round(damage)+'% • 🛞 Ban aus '+Math.round(tireWear)+'%<br>▶ Lanjut • 📷 Foto • 🏆 Leaderboard • 🏠 Menu','▶ Lanjut Main')}
 $('pauseBtn').onclick=pause;
+addEventListener('resize',()=>{if(innerWidth<innerHeight&&(state==='race'||state==='count'))pause()});
 function tryPit(){if(state!=='race')return;
  if(pos<trackLen*.09&&speed<30){pitT=2.6+damage*.018+tireWear*.008;msg('🔧 Masuk pit stop bos!');beep(660,.15)}
  else if(pos>=trackLen*.09)msg('🔧 Pit zone di dekat garis start bos!');
@@ -920,10 +1154,10 @@ function fmt(t){const m=Math.floor(t/60),s=t-m*60;return m+':'+s.toFixed(1).padS
 function standingsHTML(){const rows=[{name:playerName(),me:1,dist:(lap-1)*trackLen+pos}];
  ai.forEach(a=>{let az=a.z;if(az<pos-trackLen/2)az+=trackLen;rows.push({name:a.name,me:0,dist:(lap-1)*trackLen+az})});
  rows.sort((a,b)=>b.dist-a.dist);const lead=rows[0].dist,mi=rows.findIndex(r=>r.me);
- const show=[...new Set([0,mi-1,mi,mi+1].filter(i=>i>=0&&i<rows.length))];
- return '<b>🏁 KLASEMEN</b><br>'+show.map(i=>{const r=rows[i];return '<span class="'+(r.me?'me':'')+'">'+(i+1)+'. '+escHtml(r.name)+'<span class="gap">'+(i===0?'LEADER':'+'+Math.max(0,(lead-r.dist)/SEG*.32).toFixed(1)+' dtk')+'</span></span>'}).join('<br>')}
+ const show=W<H?[...new Set([0,mi].filter(i=>i>=0&&i<rows.length))]:[...new Set([0,mi-1,mi,mi+1].filter(i=>i>=0&&i<rows.length))];
+ return '<b>🏁 KLASEMEN</b><br>'+show.map(i=>{const r=rows[i];return '<span class="'+(r.me?'me':'')+'">'+(i+1)+'. '+escHtml(r.name)+'<span class="gap">'+(i===0?'LEADER':'+'+Math.max(0,(lead-r.dist)/(SEG*34)).toFixed(1)+' dtk')+'</span></span>'}).join('<br>')}
 function updateHUD(){$('pos').textContent=sel.mode===2?'TIME TRIAL':'P'+position()+'/'+(ai.length+1);
- $('standings').innerHTML=standingsHTML();$('standings').style.display=ai.length?'block':'none';
+ $('standings').innerHTML=standingsHTML();$('standings').style.display=ai.length?'block':'none';$('pitBtn').style.display=pos<trackLen*.09?'block':'none';
  $('driftWrap').style.display=driftingNow||driftChain>0?'block':'none';$('driftBar').style.width=clamp(driftChain/8*100,0,100)+'%';
  $('driftLbl').textContent='🌀 DRIFT CHAIN x'+(1+Math.floor(driftChain))+' • Ban aus '+Math.round(tireWear)+'%';
  $('fpsPill').textContent='FPS '+Math.round(fpsEMA)+' • '+settings.quality;
@@ -962,7 +1196,7 @@ function finish(){finished=true;state='outro';cineKind='outro';cineT=0;$('hud').
 /* ================= RENDER ================= */
 function poly(x1,y1,x2,y2,x3,y3,x4,y4,c){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);ctx.lineTo(x4,y4);ctx.closePath();ctx.fill()}
 function shade(hex,amt){const n=parseInt(hex.slice(1),16);let r=(n>>16)+amt,g=((n>>8)&255)+amt,b=(n&255)+amt;r=clamp(r,0,255);g=clamp(g,0,255);b=clamp(b,0,255);return'rgb('+r+','+g+','+b+')'}
-function project(p,camX,camY,camZ){p.c.z=p.w.z-camZ;p.c.x=p.w.x||0;p.c.y=p.w.y-camY;p.s.scale=CAMD/Math.max(1,p.c.z);p.s.x=W/2+p.s.scale*(p.c.x-camX)*W/2;p.s.y=H/2-p.s.scale*p.c.y*H/2;p.s.w=p.s.scale*ROADW*W/2}
+function project(p,camX,camY,camZ){p.c.z=p.w.z-camZ;p.c.x=p.w.x||0;p.c.y=p.w.y-camY;p.s.scale=CAMD/Math.max(1,p.c.z);p.s.x=W/2+p.s.scale*(p.c.x-camX)*W/2;p.s.y=H*HOR-p.s.scale*p.c.y*H/2;p.s.w=p.s.scale*ROADW*W/2}
 const STARS=Array.from({length:130},(_,i)=>({x:(i*37.7)%1,y:(i*53.3)%0.5,r:.6+(i%3)*.55,tw:i*.7}));
 const CLOUDS=Array.from({length:9},(_,i)=>({x:(i*.173)%1.2,y:.06+(i%4)*.075,s:.7+(i%3)*.45,v:.004+(i%3)*.002}));
 function drawMegaMendung(cx,cy,sc,pal,flip){ctx.save();ctx.translate(cx,cy);ctx.scale(flip*sc,sc*.5);
@@ -983,7 +1217,7 @@ function drawMegaMendung(cx,cy,sc,pal,flip){ctx.save();ctx.translate(cx,cy);ctx.
  ctx.restore()}
 function drawSky(tr,t){
  let g=ctx.createLinearGradient(0,0,0,H*.74);g.addColorStop(0,tr.sky[0]);g.addColorStop(.42,tr.sky[1]);g.addColorStop(.74,tr.sky[2]);g.addColorStop(1,tr.sky[3]);
- ctx.fillStyle=g;ctx.fillRect(0,0,W,H*.74);
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(0,(HOR-.5)*H);
  const night=sel.track===2,sunX=W*.76-((skyOff*W*.12)%(W*.2)),sunY=night?H*.17:H*.46;
  if(night){STARS.forEach(s=>{ctx.globalAlpha=.45+.55*Math.abs(Math.sin(t*1.4+s.tw));ctx.fillStyle='#dbeafe';ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,7);ctx.fill()});ctx.globalAlpha=1}
  // sun / moon glow
@@ -996,8 +1230,8 @@ function drawSky(tr,t){
  const mmPal=night?['rgba(18,42,96,.92)','rgba(23,74,140,.92)','rgba(0,150,190,.9)','rgba(120,220,240,.92)','rgba(230,248,255,.95)']
   :sel.track===0?['rgba(122,44,92,.88)','rgba(199,62,109,.9)','rgba(255,126,71,.92)','rgba(255,183,3,.94)','rgba(255,243,214,.97)']
   :['rgba(38,52,110,.9)','rgba(20,100,140,.92)','rgba(0,150,160,.92)','rgba(94,200,180,.94)','rgba(255,240,200,.97)'];
- CLOUDS.forEach((c,i)=>{const cx=(((c.x+t*c.v-skyOff*.05)%1.3)+1.3)%1.3*W-W*.15,cy=c.y*H*.72+H*.075,sc=c.s*(W/2400+.30);
-  drawMegaMendung(cx,cy,sc,mmPal,i%2?1:-1)});
+ CLOUDS.forEach((c,i)=>{if(W<H&&i%2)return;const cx=(((c.x+t*c.v-skyOff*.05)%1.3)+1.3)%1.3*W-W*.15,cy=c.y*H*.62+H*.06,sc=c.s*(W/2400+.30)*(W<H?.52:.78);
+  ctx.globalAlpha=W<H?.72:.88;drawMegaMendung(cx,cy,sc,mmPal,i%2?1:-1);ctx.globalAlpha=1});
  // layered mountains (mega-mendung waves for touge)
  const layers=night?[['#0a1730',.16,.5],['#0d2145',.11,.56]]:(sel.track===1?[['#4a3066bb',.2,.47],['#2d5a4f',.13,.55]]:[['#6d3b63aa',.17,.5],['#386641',.11,.56]]);
  layers.forEach((L,li)=>{ctx.fillStyle=L[0];ctx.beginPath();ctx.moveTo(0,H*.62);
@@ -1050,7 +1284,7 @@ function drawSky(tr,t){
  if(sel.track===0){gg.addColorStop(0,'#e9c46a');gg.addColorStop(.35,'#d9a75e');gg.addColorStop(1,'#7a5a34')}
  else if(sel.track===1){gg.addColorStop(0,'#2d6a4f');gg.addColorStop(1,'#10281d')}
  else{gg.addColorStop(0,'#1b2438');gg.addColorStop(1,'#070d1a')}
- ctx.fillStyle=gg;ctx.fillRect(0,H*.6,W,H*.4);
+ ctx.fillStyle=gg;ctx.fillRect(0,H*.6,W,H*.55);ctx.restore();
 }
 function drawCar(x,y,w,color,steer,drift,opts={}){const h=w*.47,ct=opts.carType==null?1:opts.carType;
  const CFG=[{ride:.045,roll:.085,bounce:1.6,wing:'lip',exh:2,spokes:5,rim:'#e8edf5',tire:.115,finish:'gloss',tail:'round'},
@@ -1395,15 +1629,15 @@ function render(now){const tr=TRACKS[sel.track],t=now/1000,night=sel.track===2;
  // player car
  const steer=(keys.left||keys.arrowleft?-1:0)+(keys.right||keys.arrowright?1:0);
  const bounce=speed>2?Math.sin(t*24)*clamp(speed/60,0,1)*2.2:0;
- let pw=clamp(W*.205,175,285),carX=W/2+steer*16,carY=H*.918,carSteer=steer;
+ const portrait=W<H;let pw=portrait?clamp(W*.44,148,196):clamp(W*.205,150,260),carX=W/2+steer*16,carY=portrait?H-150:H*.9,carSteer=steer;
  if(state==='outro'){/* kamera replay finish: 3 sudut bergantian, slow-motion */
   const rc=replayCam==='auto'?(cineT<1.7?0:cineT<3.3?1:2):replayCam;
-  if(rc===0){pw*=1.12;carY=H*.86;$('replayTag').textContent='● REPLAY • KAMERA KEJAR'}
-  else if(rc===1){pw*=1.22;carX=W*.36+Math.sin(cineT*2)*14;carY=H*.85;carSteer=.55;$('replayTag').textContent='● REPLAY • KAMERA SAMPING'}
-  else{pw*=1.34;carX=W/2+Math.sin(cineT*1.6)*22;carY=H*.84;carSteer=Math.sin(cineT*2.2)*.5;$('replayTag').textContent='● REPLAY • KAMERA DEPAN'}}
+  if(rc===0){pw*=1.12;carY=portrait?H-176:H*.86;$('replayTag').textContent='● REPLAY • KAMERA KEJAR'}
+  else if(rc===1){pw*=1.22;carX=W*.36+Math.sin(cineT*2)*14;carY=portrait?H-176:H*.85;carSteer=.55;$('replayTag').textContent='● REPLAY • KAMERA SAMPING'}
+  else{pw*=1.34;carX=W/2+Math.sin(cineT*1.6)*22;carY=portrait?H-182:H*.84;carSteer=Math.sin(cineT*2.2)*.5;$('replayTag').textContent='● REPLAY • KAMERA DEPAN'}}
  if(state==='photo'&&photoAngle==='side')drawCarSide(W/2,H*.54,clamp(W*.46,330,560),COLORS[sel.color],sel.car);
- else{if(state==='photo'&&photoAngle==='front'){pw*=1.48;carY=H*.86;carSteer=.18}
-  if(state==='photo'&&photoAngle==='rear'){pw*=1.08;carY=H*.9}
+ else{if(state==='photo'&&photoAngle==='front'){pw*=1.48;carY=portrait?H-190:H*.86;carSteer=.18}
+  if(state==='photo'&&photoAngle==='rear'){pw*=1.08;carY=portrait?H-158:H*.9}
   drawCar(carX,carY,pw,COLORS[sel.color],carSteer,driftingNow,
    {player:true,custom:true,boost:boostingNow||state==='outro',brake:brakingNow,spin:t*(4+speed*.22),plate:custom.plate,carType:sel.car,bounceY:state==='photo'?0:bounce,damage})}
  if(night||weather.rain>0||weather.fog>0){ctx.fillStyle='rgba(255,240,180,.13)';[-1,1].forEach(sd=>{ctx.beginPath();ctx.moveTo(carX+sd*pw*.3,carY-pw*.12);ctx.lineTo(carX+sd*pw*.75,H*.52);ctx.lineTo(carX+sd*pw*.18,H*.52);ctx.closePath();ctx.fill()})}
